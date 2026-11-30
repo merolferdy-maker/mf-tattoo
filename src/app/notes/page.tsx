@@ -3,6 +3,8 @@ import { requireUser } from "@/lib/auth";
 import Link from "next/link";
 import { PageHeader, EmptyState } from "@/components/ui/kit";
 
+export const dynamic = "force-dynamic";
+
 export default async function NotesPage() {
   const userId = await requireUser();
   const notes = await prisma.technicalNote.findMany({ where: { userId }, orderBy: { updatedAt: "desc" } });

@@ -2,6 +2,8 @@ import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { CartridgeForm } from "@/components/CartridgeForm";
 
+export const dynamic = "force-dynamic";
+
 export default async function NewCartridgePage() {
   const userId = await requireUser();
   const suppliers = await prisma.supplier.findMany({ where: { userId } });
