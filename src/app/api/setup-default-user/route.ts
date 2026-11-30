@@ -30,7 +30,6 @@ export async function POST() {
         email: DEFAULT_EMAIL,
         passwordHash: hash,
         name: "Admin",
-        role: "ADMIN",
       },
     });
     return NextResponse.json({ ok: true, message: "Created default user", email: DEFAULT_EMAIL });
