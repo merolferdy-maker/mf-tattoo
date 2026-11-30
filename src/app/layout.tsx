@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <BackgroundWrapper>
-        <div className="flex min-h-screen">
+        <div className="flex min-h-screen" suppressHydrationWarning>
           <Sidebar />
           <main className="flex-1 pb-20 md:pb-0">
             {children}
