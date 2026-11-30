@@ -1,16 +1,28 @@
 "use client";
+import { useState, useEffect } from "react";
 import { createPortfolio, updatePortfolio } from "@/actions/portfolio";
 import { useRouter } from "next/navigation";
 import { PhotoUploader } from "@/components/PhotoUploader";
 import { parseImageUrls } from "@/lib/images";
 
+function todayISO() {
+  const d = new Date();
+  return d.toISOString().slice(0, 10);
+}
+
 export function PortfolioForm({ machines, initial }: { machines: any[]; initial?: any }) {
   const router = useRouter();
   const action = initial ? updatePortfolio.bind(null, initial.id) : createPortfolio;
+  const [defaultDate, setDefaultDate] = useState(() => initial?.sessionDate ? new Date(initial.sessionDate).toISOString().slice(0, 10) : todayISO());
+  
+  useEffect(() => {
+    if (!initial?.sessionDate) setDefaultDate(todayISO());
+  }, [initial?.sessionDate]);
+
   return (
     <form action={action} className="space-y-3 max-w-3xl">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <Field name="sessionDate" label="Date" type="date" defaultValue={initial?.sessionDate ? new Date(initial.sessionDate).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10)} />
+        <Field name="sessionDate" label="Date" type="date" defaultValue={defaultDate} />
         <div>
           <label className="block text-xs text-muted mb-1">Machine</label>
           <select name="machineId" defaultValue={initial?.machineId ?? ""} className="w-full bg-background border border-border px-3 py-2 text-sm">

@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import Link from "next/link";
 import { PageHeader, StatCard, EmptyState } from "@/components/ui/kit";
+import { ExpiringCount } from "@/components/ExpiringCount";
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
@@ -17,7 +18,6 @@ export default async function DashboardPage() {
   const lowStock = inks.filter((i) => i.minStockLevel && i.currentQuantity <= (i.minStockLevel ?? 0)).length
     + cartridges.filter((c) => c.minStockLevel && c.quantity <= c.minStockLevel).length
     + consumables.filter((c) => c.minStockLevel && c.quantity <= c.minStockLevel).length;
-  const expiring = inks.filter((i) => i.expirationDate && new Date(i.expirationDate) < new Date(Date.now() + 30 * 86400000)).length;
   const inkTotal = inks.reduce((a, i) => a + (i.currentQuantity > 0 ? i.currentQuantity : 0), 0);
   const cartTotal = cartridges.reduce((a, c) => a + (c.quantity > 0 ? c.quantity : 0), 0);
   const consTotal = consumables.reduce((a, c) => a + (c.quantity > 0 ? c.quantity : 0), 0);
@@ -39,7 +39,7 @@ export default async function DashboardPage() {
         <StatCard label="Machines" value={machines.length} />
         <StatCard label="Presets" value={presets.length} />
         <StatCard label="Low stock" value={lowStock} hint={lowStock > 0 ? "Needs attention" : "All good"} />
-        <StatCard label="Expiring soon" value={expiring} hint={expiring > 0 ? "Within 30 days" : "None"} />
+        <ExpiringCount inks={inks} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-6">
