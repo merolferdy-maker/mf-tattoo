@@ -4,6 +4,7 @@ import "./globals.css";
 import Sidebar from "@/components/Sidebar";
 import BottomNav from "@/components/BottomNav";
 import { BackgroundWrapper } from "@/components/BackgroundWrapper";
+import { ServiceWorkerRegistration } from "@/components/ServiceWorkerRegistration";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -18,9 +19,9 @@ export const metadata: Metadata = {
     title: "M&F Tattoo",
   },
   icons: {
-    icon: "/icons/icon-192.png",
-    shortcut: "/icons/icon-192.png",
-    apple: "/icons/icon-192.png",
+    icon: "/icons/icon.svg",
+    shortcut: "/icons/icon.svg",
+    apple: "/icons/icon.svg",
   },
 };
 
@@ -33,19 +34,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="apple-touch-icon" href="/icons/icon.svg" />
         <meta name="theme-color" content="#080808" />
         <meta name="mobile-web-app-capable" content="yes" />
-        {typeof window !== "undefined" && (
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `
-                if ('serviceWorker' in navigator) {
-                  window.addEventListener('load', () => {
-                    navigator.serviceWorker.register('/sw.js').catch(() => {});
-                  });
-                }
-              `,
-            }}
-          />
-        )}
       </head>
       <BackgroundWrapper>
         <div className="flex min-h-screen">
@@ -55,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
         </div>
         <BottomNav />
+        <ServiceWorkerRegistration />
       </BackgroundWrapper>
     </html>
   );
