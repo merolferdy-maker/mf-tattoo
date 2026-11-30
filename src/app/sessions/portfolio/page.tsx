@@ -33,7 +33,7 @@ export default async function PortfolioPage() {
                   )}
                   <div className="p-5">
                     <div className="flex items-start justify-between">
-                      <div className="font-medium text-foreground group-hover:text-accent transition-colors">{new Date(e.sessionDate).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</div>
+                      <div className="font-medium text-foreground group-hover:text-accent transition-colors">{new Date(e.sessionDate).toLocaleDateString('it-IT', { month: 'short', year: 'numeric' })}</div>
                       {photos.length > 0 && <span className="text-xs text-muted">{photos.length} photo{photos.length === 1 ? "" : "s"}</span>}
                     </div>
                     <div className="text-xs text-muted mt-1">

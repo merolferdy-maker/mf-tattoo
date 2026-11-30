@@ -21,7 +21,7 @@ export default async function SupplierDetailPage({ params }: { params: Promise<{
         {movements.length === 0 && <div className="text-muted text-xs">No movements.</div>}
         {movements.map((m) => (
           <div key={m.id} className="text-xs text-muted border-b border-border py-1">
-            {m.type} · {m.itemName} · {m.quantity} · {new Date(m.createdAt).toLocaleDateString()}
+            {m.type} · {m.itemName} · {m.quantity} · {new Date(m.createdAt).toLocaleDateString('it-IT')}
           </div>
         ))}
       </div>

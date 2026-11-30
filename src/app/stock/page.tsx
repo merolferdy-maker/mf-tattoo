@@ -47,7 +47,7 @@ export default async function StockPage() {
         {movements.length === 0 && <div className="text-muted text-sm">None.</div>}
         {movements.map((m) => (
           <div key={m.id} className="text-sm border-b border-border py-2 last:border-0 text-muted">
-            {new Date(m.createdAt).toLocaleString()} · {m.itemName} · -{m.quantity}
+            {new Date(m.createdAt).toLocaleString('it-IT')} · {m.itemName} · -{m.quantity}
           </div>
         ))}
       </div>

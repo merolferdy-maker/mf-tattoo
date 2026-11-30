@@ -42,7 +42,7 @@ export default async function InksPage({ searchParams }: { searchParams: Promise
                 {i.currentQuantity <= 0 && <span className="px-2 py-0.5 text-xs rounded-sm bg-red-900/20 border border-red-900/40 text-red-400">ESAURITO</span>}
               </div>
               {i.expirationDate && (
-                <div className="mt-2 text-xs text-muted">Exp: {new Date(i.expirationDate).toLocaleDateString()}</div>
+                <div className="mt-2 text-xs text-muted">Exp: {new Date(i.expirationDate).toLocaleDateString('it-IT')}</div>
               )}
               {i.notes && <div className="mt-2 text-xs text-muted line-clamp-2">{i.notes}</div>}
             </Link>

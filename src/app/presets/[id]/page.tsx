@@ -25,7 +25,7 @@ export default async function PresetDetailPage({ params }: { params: Promise<{ i
           <div className="text-sm font-medium mb-2">Version history</div>
           {versions.map((v) => (
             <div key={v.id} className="text-xs text-muted border-b border-border py-1">
-              v{v.versionNumber} · {v.voltage ?? "-"}V · {v.stroke ?? "-"}mm · {new Date(v.createdAt).toLocaleString()}
+              v{v.versionNumber} · {v.voltage ?? "-"}V · {v.stroke ?? "-"}mm · {new Date(v.createdAt).toLocaleString('it-IT')}
             </div>
           ))}
         </div>

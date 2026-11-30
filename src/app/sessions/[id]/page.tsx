@@ -15,7 +15,7 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
   return (
     <div className="p-4 md:p-8 max-w-5xl mx-auto space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">{new Date(s.sessionDate).toLocaleDateString()}</h1>
+        <h1 className="text-xl font-semibold">{new Date(s.sessionDate).toLocaleDateString('it-IT')}</h1>
         <div className="flex gap-2">
           <Link href={`/sessions/${s.id}/edit`} className="px-4 py-2 border border-border text-sm rounded-sm hover:bg-card-hover">Edit</Link>
           <form action={deleteSession.bind(null, s.id)}><button className="px-4 py-2 border border-red-900 text-red-400 text-sm rounded-sm">Delete</button></form>
