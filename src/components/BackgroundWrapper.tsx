@@ -14,8 +14,8 @@ export function BackgroundWrapper({ children }: { children: React.ReactNode }) {
   }, []);
 
   const style = bgImage
-    ? `background-image: url(${bgImage}); background-size: cover; background-position: center; background-attachment: fixed;`
-    : "";
+    ? { backgroundImage: `url(${bgImage})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" } as const
+    : undefined;
 
   return (
     <div className="min-h-screen bg-background text-foreground" style={style} suppressHydrationWarning>
