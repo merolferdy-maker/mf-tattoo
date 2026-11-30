@@ -30,7 +30,6 @@ async function main() {
       email: DEFAULT_EMAIL,
       passwordHash: hash,
       name: 'Admin',
-      role: 'ADMIN',
     },
   });
   console.log('Created default user:', DEFAULT_EMAIL);
