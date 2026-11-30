@@ -41,10 +41,10 @@ export default function Sidebar({ collapsed }: { collapsed?: boolean }) {
         })}
       </nav>
       <div className="border-t border-border p-3">
-        <a href="/api/auth/signout" className="flex items-center gap-3 px-2 py-2 text-sm text-muted hover:text-foreground w-full">
+        <div className="flex items-center gap-3 px-2 py-2 text-sm text-muted w-full">
           <LogOut size={16} />
-          {!collapsed && <span>Sign out</span>}
-        </a>
+          {!collapsed && <span>Single-user mode</span>}
+        </div>
       </div>
     </aside>
   );

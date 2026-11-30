@@ -13,8 +13,12 @@ export function BackgroundWrapper({ children }: { children: React.ReactNode }) {
       .catch(() => {});
   }, []);
 
+  const style = bgImage
+    ? `background-image: url(${bgImage}); background-size: cover; background-position: center; background-attachment: fixed;`
+    : "";
+
   return (
-    <div className="min-h-screen bg-background text-foreground" style={bgImage ? { backgroundImage: `url(${bgImage})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" } : {}}>
+    <div className="min-h-screen bg-background text-foreground" style={style} suppressHydrationWarning>
       <div className={bgImage ? "" : "bg-animated"}>
         {children}
       </div>
