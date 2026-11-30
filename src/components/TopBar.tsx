@@ -1,15 +1,12 @@
 "use client";
-import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Search, Plus, Sun, Moon } from "lucide-react";
 import { useState, useEffect } from "react";
 
 export default function TopBar() {
-  const { data: session } = useSession();
   const router = useRouter();
   const [q, setQ] = useState("");
   const [light, setLight] = useState(false);
-  if (!session) return null;
 
   useEffect(() => {
     const saved = localStorage.getItem("theme");
@@ -45,7 +42,6 @@ export default function TopBar() {
       <button onClick={toggleTheme} className="p-2 rounded bg-card border border-border hover:bg-background-secondary" aria-label={light ? "Dark mode" : "Light mode"}>
         {light ? <Moon size={16} /> : <Sun size={16} />}
       </button>
-      <div className="text-xs text-muted hidden lg:block">{session.user?.email}</div>
     </header>
   );
 }

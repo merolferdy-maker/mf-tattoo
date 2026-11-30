@@ -9,7 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@auth/prisma-adapter": "^2.11.3",
     "@hookform/resolvers": "^7.0.6",
     "@prisma/client": "^6.19.3",
     "@types/bcryptjs": "^2.4.6",
@@ -22,7 +21,6 @@
     "localtunnel": "^2.0.2",
     "lucide-react": "^1.73.0",
     "next": "16.4.6",
-    "next-auth": "^4.24.15",
     "papaparse": "^5.7.1",
     "prisma": "^6.19.3",
     "react": "19.3.0",
