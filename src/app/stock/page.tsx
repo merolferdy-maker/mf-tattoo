@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { recordMovement } from "@/actions/stock";
 import { PageHeader } from "@/components/ui/kit";
+export const dynamic = "force-dynamic";
 
 export default async function StockPage() {
   const userId = await requireUser();

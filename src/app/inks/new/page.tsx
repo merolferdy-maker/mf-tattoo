@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { InkForm } from "@/components/InkForm";
+export const dynamic = "force-dynamic";
 
 export default async function NewInkPage() {
   const userId = await requireUser();

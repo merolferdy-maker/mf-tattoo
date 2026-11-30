@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PageHeader, EmptyState } from "@/components/ui/kit";
 import { SessionsTabs } from "@/components/SessionsTabs";
 import { parseImageUrls } from "@/lib/images";
+export const dynamic = "force-dynamic";
 
 export default async function SessionsPage() {
   const userId = await requireUser();

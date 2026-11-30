@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/auth";
 import { ConsumableForm } from "@/components/ConsumableForm";
 import { deleteConsumable } from "@/actions/consumables";
 import { notFound } from "next/navigation";
+export const dynamic = "force-dynamic";
 
 export default async function ConsumableDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

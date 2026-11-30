@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import Link from "next/link";
 import { PageHeader, EmptyState } from "@/components/ui/kit";
+export const dynamic = "force-dynamic";
 
 export default async function SuppliersPage() {
   const userId = await requireUser();

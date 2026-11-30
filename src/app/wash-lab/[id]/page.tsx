@@ -4,6 +4,7 @@ import { WashRecipeForm } from "@/components/WashRecipeForm";
 import { deleteWashRecipe, duplicateWashRecipe } from "@/actions/wash";
 import ExportRecipePdf from "@/components/ExportRecipePdf";
 import { notFound } from "next/navigation";
+export const dynamic = "force-dynamic";
 
 export default async function WashRecipeDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/auth";
 import { MachineForm } from "@/components/MachineForm";
 import { deleteMachine } from "@/actions/machines";
 import { notFound } from "next/navigation";
+export const dynamic = "force-dynamic";
 
 export default async function MachineDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

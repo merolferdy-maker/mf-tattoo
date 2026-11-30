@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import Link from "next/link";
 import { PageHeader, EmptyState } from "@/components/ui/kit";
+export const dynamic = "force-dynamic";
 
 const categories = ["LINEWORK","BLACK_SHADING","GREY_SHADING","COLOR_PACKING","COLOR_SHADING","WHIP_SHADING","CUSTOM"];
 

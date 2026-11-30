@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { NoteForm } from "@/components/NoteForm";
+export const dynamic = "force-dynamic";
 
 export default async function NewNotePage() {
   const userId = await requireUser();

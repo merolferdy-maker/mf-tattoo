@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/auth";
 import { PageHeader } from "@/components/ui/kit";
 import { PortfolioForm } from "@/components/PortfolioForm";
 import { notFound } from "next/navigation";
+export const dynamic = "force-dynamic";
 
 export default async function EditPortfolioPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

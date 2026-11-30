@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { WashRecipeForm } from "@/components/WashRecipeForm";
+export const dynamic = "force-dynamic";
 
 export default async function NewWashRecipePage() {
   const userId = await requireUser();

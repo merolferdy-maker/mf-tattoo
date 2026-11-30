@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/auth";
 import { CartridgeForm } from "@/components/CartridgeForm";
 import { deleteCartridge } from "@/actions/cartridges";
 import { notFound } from "next/navigation";
+export const dynamic = "force-dynamic";
 
 export default async function CartridgeDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { ConsumableForm } from "@/components/ConsumableForm";
+export const dynamic = "force-dynamic";
 
 export default async function NewConsumablePage() {
   const userId = await requireUser();

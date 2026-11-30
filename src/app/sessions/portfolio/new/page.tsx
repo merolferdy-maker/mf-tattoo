@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { PageHeader } from "@/components/ui/kit";
 import { PortfolioForm } from "@/components/PortfolioForm";
+export const dynamic = "force-dynamic";
 
 export default async function NewPortfolioPage() {
   const userId = await requireUser();

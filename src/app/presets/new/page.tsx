@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { PresetForm } from "@/components/PresetForm";
+export const dynamic = "force-dynamic";
 
 export default async function NewPresetPage() {
   const userId = await requireUser();

@@ -5,6 +5,7 @@ import { PageHeader, EmptyState } from "@/components/ui/kit";
 import { SessionsTabs } from "@/components/SessionsTabs";
 import { parseImageUrls } from "@/lib/images";
 import { movePortfolio } from "@/actions/portfolio";
+export const dynamic = "force-dynamic";
 
 export default async function PortfolioPage() {
   const userId = await requireUser();

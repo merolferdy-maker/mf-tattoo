@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { SessionForm } from "@/components/SessionForm";
+export const dynamic = "force-dynamic";
 
 export default async function NewSessionPage() {
   const userId = await requireUser();
