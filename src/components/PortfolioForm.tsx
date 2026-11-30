@@ -6,6 +6,7 @@ import { PhotoUploader } from "@/components/PhotoUploader";
 import { parseImageUrls } from "@/lib/images";
 
 function todayISO() {
+  if (typeof window === "undefined") return "2024-01-01";
   const d = new Date();
   return d.toISOString().slice(0, 10);
 }
@@ -16,8 +17,8 @@ export function PortfolioForm({ machines, initial }: { machines: any[]; initial?
   const [defaultDate, setDefaultDate] = useState(() => initial?.sessionDate ? new Date(initial.sessionDate).toISOString().slice(0, 10) : todayISO());
   
   useEffect(() => {
-    if (!initial?.sessionDate) setDefaultDate(todayISO());
-  }, [initial?.sessionDate]);
+    setDefaultDate(todayISO());
+  }, []);
 
   return (
     <form action={action} className="space-y-3 max-w-3xl">
