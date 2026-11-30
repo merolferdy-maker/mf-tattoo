@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 
 async function compress(file: File): Promise<string> {
+  if (typeof document === "undefined") return "";
   const dataUrl = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result));

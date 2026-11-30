@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import { PhotoUploader } from "@/components/PhotoUploader";
 import { parseImageUrls } from "@/lib/images";
 
+const SSR_FALLBACK_DATE = "2024-01-01";
+
 function todayISO() {
-  if (typeof window === "undefined") return "2024-01-01";
   const d = new Date();
   return d.toISOString().slice(0, 10);
 }
@@ -14,11 +15,15 @@ function todayISO() {
 export function PortfolioForm({ machines, initial }: { machines: any[]; initial?: any }) {
   const router = useRouter();
   const action = initial ? updatePortfolio.bind(null, initial.id) : createPortfolio;
-  const [defaultDate, setDefaultDate] = useState(() => initial?.sessionDate ? new Date(initial.sessionDate).toISOString().slice(0, 10) : todayISO());
-  
+  const [defaultDate, setDefaultDate] = useState<string>(SSR_FALLBACK_DATE);
+
   useEffect(() => {
-    setDefaultDate(todayISO());
-  }, []);
+    if (initial?.sessionDate) {
+      setDefaultDate(new Date(initial.sessionDate).toISOString().slice(0, 10));
+    } else {
+      setDefaultDate(todayISO());
+    }
+  }, [initial?.sessionDate]);
 
   return (
     <form action={action} className="space-y-3 max-w-3xl">
