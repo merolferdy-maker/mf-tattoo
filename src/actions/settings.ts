@@ -13,7 +13,11 @@ export async function uploadBackground(formData: FormData) {
 }
 
 export async function getUserBackground() {
-  const userId = await requireUser();
-  const user = await prisma.user.findUnique({ where: { id: userId }, select: { backgroundImage: true } });
-  return user?.backgroundImage ?? null;
+  try {
+    const userId = await requireUser();
+    const user = await prisma.user.findUnique({ where: { id: userId }, select: { backgroundImage: true } });
+    return user?.backgroundImage ?? null;
+  } catch {
+    return null;
+  }
 }

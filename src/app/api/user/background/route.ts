@@ -1,6 +1,10 @@
 import { getUserBackground } from "@/actions/settings";
 
 export async function GET() {
-  const backgroundImage = await getUserBackground();
-  return Response.json({ backgroundImage });
+  try {
+    const backgroundImage = await getUserBackground();
+    return Response.json({ backgroundImage });
+  } catch {
+    return Response.json({ backgroundImage: null });
+  }
 }
